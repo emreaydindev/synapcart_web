@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage, type LegalSection } from "@/components/LegalPage";
+import { alternatesFor } from "@/lib/locale";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Gizlilik Politikası",
   description: "SynapCart'ın hangi kişisel verileri, hangi amaçla işlediği, kimlerle paylaştığı ve ne kadar sakladığı.",
-  alternates: { canonical: "/privacy" },
+  alternates: alternatesFor("/privacy", "tr"),
 };
 
 const mail = <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>;
@@ -283,6 +284,7 @@ const sections: LegalSection[] = [
 export default function PrivacyPage() {
   return (
     <LegalPage
+      path="/privacy"
       title="Gizlilik Politikası"
       updated={site.legalUpdated}
       intro={

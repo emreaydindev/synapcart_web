@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Locale } from "@/lib/locale";
 import { site } from "@/lib/site";
 import { Logo } from "./Logo";
 import styles from "./SiteFooter.module.css";
@@ -29,15 +30,38 @@ const groups = [
   },
 ];
 
-export function SiteFooter() {
+const groupsEn = [
+  {
+    title: "Help",
+    links: [
+      { href: "/en/support", label: "Support" },
+      { href: "/en/delete-account", label: "Delete account" },
+      { href: `mailto:${site.supportEmail}`, label: site.supportEmail },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { href: "/en/privacy", label: "Privacy Policy" },
+      { href: "/en/terms", label: "Terms of Use" },
+    ],
+  },
+];
+
+export function SiteFooter({ locale }: { locale: Locale }) {
+  const en = locale === "en";
   return (
     <footer className={styles.footer}>
       <div className={`container ${styles.grid}`}>
         <div className={styles.about}>
           <Logo size={28} />
-          <p className="muted">Yapay zekâ destekli alışveriş asistanın. Ne aradığını söyle, gerisini SynapCart halletsin.</p>
+          <p className="muted">
+            {en
+              ? "Your AI shopping assistant. Say what you're looking for and SynapCart does the rest."
+              : "Yapay zekâ destekli alışveriş asistanın. Ne aradığını söyle, gerisini SynapCart halletsin."}
+          </p>
         </div>
-        {groups.map((g) => (
+        {(en ? groupsEn : groups).map((g) => (
           <nav key={g.title} aria-label={g.title} className={styles.group}>
             <h2 className={styles.title}>{g.title}</h2>
             <ul>
@@ -55,8 +79,9 @@ export function SiteFooter() {
       <div className={`container ${styles.bottom}`}>
         <span>© {new Date().getFullYear()} SynapCart</span>
         <span>
-          Apple, Apple logosu ve App Store, Apple Inc.&apos;in ticari markalarıdır. Google Play ve Google Play logosu Google
-          LLC&apos;nin ticari markalarıdır.
+          {en
+            ? "Apple, the Apple logo and App Store are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC."
+            : "Apple, Apple logosu ve App Store, Apple Inc.'in ticari markalarıdır. Google Play ve Google Play logosu Google LLC'nin ticari markalarıdır."}
         </span>
       </div>
     </footer>

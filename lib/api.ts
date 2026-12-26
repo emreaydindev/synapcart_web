@@ -1,3 +1,13 @@
+/** A failed request. `status` is 0 when the server couldn't be reached. `message` is Turkish. */
+export class RequestError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+  ) {
+    super(message);
+  }
+}
+
 /** POST JSON to the backend through the /api rewrite and return `message`, or throw with `detail`. */
 export async function postJson<T extends { message?: string }>(path: string, body: unknown): Promise<T> {
   let res: Response;
@@ -8,7 +18,7 @@ export async function postJson<T extends { message?: string }>(path: string, bod
       body: JSON.stringify(body),
     });
   } catch {
-    throw new Error("Sunucuya ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene.");
+    throw new RequestError("Sunucuya ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene.", 0);
   }
 
   const text = await res.text();
@@ -21,10 +31,10 @@ export async function postJson<T extends { message?: string }>(path: string, bod
 
   if (!res.ok) {
     const detail = (data as { detail?: unknown } | null)?.detail;
-    if (typeof detail === "string" && detail) throw new Error(detail);
-    if (res.status === 429) throw new Error("Çok fazla deneme yaptın. Lütfen biraz bekleyip tekrar dene.");
-    if (res.status >= 500) throw new Error("Sunucu şu anda yanıt vermiyor. Lütfen birkaç dakika sonra tekrar dene.");
-    throw new Error("Bir hata oluştu. Lütfen tekrar dene.");
+    if (typeof detail === "string" && detail) throw new RequestError(detail, res.status);
+    if (res.status === 429) throw new RequestError("Çok fazla deneme yaptın. Lütfen biraz bekleyip tekrar dene.", res.status);
+    if (res.status >= 500) throw new RequestError("Sunucu şu anda yanıt vermiyor. Lütfen birkaç dakika sonra tekrar dene.", res.status);
+    throw new RequestError("Bir hata oluştu. Lütfen tekrar dene.", res.status);
   }
   return (data ?? {}) as T;
 }

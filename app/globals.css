@@ -324,3 +324,9 @@ h3 {
   white-space: nowrap;
   border: 0;
 }
+
+.lang-link {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

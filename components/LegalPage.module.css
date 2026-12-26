@@ -24,6 +24,10 @@
 .intro p + p {
   margin-top: 12px;
 }
+.language {
+  margin-top: 16px;
+  font-size: 14px;
+}
 .layout {
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
