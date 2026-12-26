@@ -41,7 +41,7 @@ const sections: LegalSection[] = [
           <tbody>
             <tr>
               <td>Hesap bilgileri</td>
-              <td>E-posta adresi, ad soyad, şifre (yalnızca tek yönlü bcrypt hash olarak), dil ve para birimi tercihi, kayıt tarihi.</td>
+              <td>E-posta adresi, ad soyad, şifre (yalnızca tek yönlü, tuzlanmış PBKDF2 hash olarak), dil ve para birimi tercihi, kayıt tarihi.</td>
             </tr>
             <tr>
               <td>Sohbet içeriği</td>
@@ -137,13 +137,13 @@ const sections: LegalSection[] = [
             </tr>
             <tr>
               <td>Cloudflare</td>
-              <td>
-                Sunucu, veritabanı (D1) ve web sitesi barındırma; şifre sıfırlama ve hesap silme e-postalarını göndermek
-              </td>
-              <td>
-                Hizmette saklanan tüm veriler; web sitesini ziyaret ettiğinde IP adresi ve istek bilgileri; e-posta adresin ve
-                e-posta içeriği
-              </td>
+              <td>Sunucu, veritabanı (D1) ve web sitesi barındırma</td>
+              <td>Hizmette saklanan tüm veriler; uygulamayı ve web sitesini kullandığında IP adresi ve istek bilgileri</td>
+            </tr>
+            <tr>
+              <td>Resend</td>
+              <td>Şifre sıfırlama ve hesap silme e-postalarını göndermek</td>
+              <td>E-posta adresin ve e-posta içeriği</td>
             </tr>
             <tr>
               <td>Google Play</td>
@@ -215,7 +215,7 @@ const sections: LegalSection[] = [
     title: "Güvenlik",
     body: (
       <p>
-        Uygulama ile sunucu arasındaki tüm trafik HTTPS ile şifrelenir. Şifreler bcrypt ile hash’lenir; sıfırlama ve silme
+        Uygulama ile sunucu arasındaki tüm trafik HTTPS ile şifrelenir. Şifreler PBKDF2 ile hash’lenir; sıfırlama ve silme
         bağlantıları veritabanında yalnızca hash olarak tutulur. Oturum belirtecin cihazında saklanır ve yedeklere dahil edilmez.
         Şifreni değiştirdiğinde ya da sıfırladığında diğer tüm oturumların kapanır. Hiçbir sistem tamamen güvenli değildir; bir
         güvenlik ihlali olursa yasaların öngördüğü şekilde seni ve ilgili kurumları bilgilendiririz.

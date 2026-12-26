@@ -22,7 +22,7 @@ const sections: LegalSection[] = [
         </p>
         <p>Bir hata bildiriyorsan şunları eklersen daha hızlı yardımcı olabiliriz:</p>
         <ul>
-          <li>Telefon modelin ve Android sürümün,</li>
+          <li>Telefon modelin ve iOS ya da Android sürümün,</li>
           <li>Uygulama sürümü (Profil ekranının en altında yazar),</li>
           <li>Ne yaptığın, ne beklediğin ve ne olduğu; varsa ekran görüntüsü.</li>
         </ul>
@@ -90,7 +90,7 @@ const sections: LegalSection[] = [
       <>
         <h3>Asistan geç cevap veriyor</h3>
         <p>
-          İlk istek sunucunun uyanması nedeniyle birkaç saniye sürebilir. Sorun devam ederse internet bağlantını kontrol edip
+          Asistan mağazalarda arama yapıp sonuçları analiz ettiği için cevap birkaç saniye sürebilir. Sorun devam ederse internet bağlantını kontrol edip
           tekrar dene.
         </p>
         <h3>“Günlük mesaj hakkın doldu” uyarısı</h3>

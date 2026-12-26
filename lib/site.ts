@@ -1,5 +1,5 @@
 // Site-wide constants. Values marked OWNER must be confirmed by the app owner
-// before the App Store / Play Store submissions (see synapcart/docs/ROADMAP.md).
+// before the App Store / Play Store submissions (see synapcart/docs/LAUNCH.md).
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://synapcart.emreaydin.dev").replace(/\/$/, "");
 
@@ -18,7 +18,7 @@ export const site = {
   // OWNER: replace with the real support inbox and the data controller's details.
   supportEmail: "destek@synapcart.emreaydin.dev",
   controller: "SynapCart geliştirici ekibi",
-  legalUpdated: "4 Kasım 2026",
+  legalUpdated: "26 Aralık 2026",
 } as const;
 
 export const nav = [

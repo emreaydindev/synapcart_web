@@ -32,7 +32,7 @@ const features = [
   },
   {
     title: "Türkçe ve İngilizce",
-    text: "Uygulama ve asistanın cevapları seçtiğin dilde. TRY, USD ve EUR desteği.",
+    text: "Uygulama ve asistanın cevapları seçtiğin dilde. TRY, USD, EUR ve GBP desteği.",
     icon: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM2 12h20M12 2a15.3 15.3 0 0 1 0 20M12 2a15.3 15.3 0 0 0 0 20",
   },
 ];
@@ -102,7 +102,7 @@ export default function Home() {
     "@context": "https://schema.org",
     "@type": "MobileApplication",
     name: site.name,
-    operatingSystem: "Android",
+    operatingSystem: "iOS, Android",
     applicationCategory: "ShoppingApplication",
     description: site.description,
     offers: { "@type": "Offer", price: "0", priceCurrency: "TRY" },
