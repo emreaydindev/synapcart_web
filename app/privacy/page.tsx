@@ -63,6 +63,13 @@ const sections: LegalSection[] = [
               <td>Fiyat alarmlarını açarsan cihazına bildirim gönderebilmek için Firebase Cloud Messaging cihaz belirteci.</td>
             </tr>
             <tr>
+              <td>Yapay zekâ izni ve bildirimler</td>
+              <td>
+                Yapay zekâ veri paylaşımına izin verdiğin tarih. Bir cevabı bildirirsen seçtiğin neden, yazdığın açıklama ve
+                bildirdiğin cevabın kopyası.
+              </td>
+            </tr>
+            <tr>
               <td>Teknik veriler</td>
               <td>
                 IP adresi, istek zamanı ve hata kayıtları gibi sunucu günlükleri. Mesaj içerikleri ve şifreler günlüklere yazılmaz.
@@ -89,7 +96,12 @@ const sections: LegalSection[] = [
         <li>
           <strong>Sorularını yanıtlamak ve ürün aramak</strong>: mesajın ve son birkaç mesajlık sohbet geçmişin, cevabı
           oluşturmak için yapay zekâ modeline; mesajından türetilen arama ifadesi ise ürün arama hizmetine gönderilir.
-          Sözleşmenin ifası.
+          Bu paylaşım için ilk mesajından önce açık rızanı isteriz (KVKK m. 5/1, GDPR m. 6/1-a). İznini uygulamada{" "}
+          <strong>Profil › Yapay zeka veri paylaşımı</strong> adımından istediğin an geri çekebilirsin; geri çektiğinde asistan
+          ve ürün karşılaştırma çalışmaz, daha önce yapılmış işlemlerin hukuka uygunluğu etkilenmez.
+        </li>
+        <li>
+          <strong>Bildirdiğin yapay zekâ cevaplarını incelemek</strong>: meşru menfaat (KVKK m. 5/2-f, GDPR m. 6/1-f).
         </li>
         <li>
           <strong>Favorileri, sohbet geçmişini ve tercihlerini saklamak</strong>: sözleşmenin ifası.
@@ -187,6 +199,8 @@ const sections: LegalSection[] = [
       <ul>
         <li>Hesap bilgileri, favoriler ve tercihler: hesabını silene kadar.</li>
         <li>Sohbetler: sohbeti ya da hesabını silene kadar. Uygulamadaki çekmeceden tek tek sohbet silebilirsin.</li>
+        <li>Yapay zekâ izni kaydı: iznini geri çekene veya hesabını silene kadar.</li>
+        <li>Bildirdiğin cevaplar: hesabını silene kadar; sohbeti silmen bildirimi silmez.</li>
         <li>Şifre sıfırlama bağlantıları 1 saat, hesap silme bağlantıları 24 saat geçerlidir ve tek kullanımlıktır.</li>
         <li>Abonelik kayıtları: abonelik süresince ve yasal saklama yükümlülükleri boyunca.</li>
         <li>Sunucu günlükleri: barındırma sağlayıcısının kısa süreli saklama süresi boyunca.</li>
@@ -200,8 +214,8 @@ const sections: LegalSection[] = [
       <>
         <p>
           Uygulamada <strong>Profil › Hesabı sil</strong> adımını izleyebilir ya da <Link href="/delete-account">hesap silme
-          sayfasından</Link> e-posta onayıyla silme talebi oluşturabilirsin. Onayladığın anda hesabın, sohbetlerin, mesajların ve
-          favorilerin veritabanımızdan kalıcı olarak silinir ve tüm oturumların kapanır.
+          sayfasından</Link> e-posta onayıyla silme talebi oluşturabilirsin. Onayladığın anda hesabın, sohbetlerin, mesajların,
+          favorilerin ve bildirimlerin veritabanımızdan kalıcı olarak silinir ve tüm oturumların kapanır.
         </p>
         <p>
           Hesabını silmek App Store veya Google Play aboneliğini otomatik olarak iptal etmez; aboneliği satın aldığın mağazadan
