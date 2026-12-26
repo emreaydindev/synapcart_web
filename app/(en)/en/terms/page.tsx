@@ -91,8 +91,8 @@ const sections: LegalSection[] = [
     body: (
       <p>
         The free plan includes {plans.free.messages} messages a day and {plans.free.products} products per search. Premium offers
-        higher limits ({plans.premium.messages} messages a day, {plans.premium.products} products per search), deep analysis, price
-        alerts, product comparison and unlimited chat history. Limits and features may change to keep the Service sustainable; we
+        higher limits ({plans.premium.messages} messages a day, {plans.premium.products} products per search), deep analysis,{" "}
+        {plans.premium.alerts} price alerts, product comparison and unlimited chat history. Limits and features may change to keep the Service sustainable; we
         announce important changes that disadvantage Premium subscribers in advance.
       </p>
     ),

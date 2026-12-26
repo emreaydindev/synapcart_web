@@ -39,7 +39,7 @@ const sections: LegalSection[] = [
           On the login screen in the app, tap <strong>Forgot password?</strong>
         </li>
         <li>Enter the email address of your account.</li>
-        <li>Open the link in the email within 1 hour and set a new password. The email and that page are in Turkish.</li>
+        <li>Open the link in the email within 1 hour and set a new password.</li>
       </ol>
     ),
   },

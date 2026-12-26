@@ -4,7 +4,8 @@
       {
         "appIDs": ["REPLACE_WITH_TEAM_ID.com.neilb.synapcart"],
         "components": [
-          { "/": "/reset-password", "?": { "token": "?*" }, "comment": "Password reset links from email open the app" }
+          { "/": "/reset-password", "?": { "token": "?*" }, "comment": "Password reset links from email open the app" },
+          { "/": "/en/reset-password", "?": { "token": "?*" }, "comment": "The same links in English emails" }
         ]
       }
     ]

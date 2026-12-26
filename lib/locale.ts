@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
-/** Turkish pages live at the root and English ones under /en. The landing and reset pages are Turkish only. */
+/** Turkish pages live at the root and English ones under /en. Only the landing page has no English version. */
 export type Locale = "tr" | "en";
 
-export const TRANSLATED_PATHS = ["/privacy", "/terms", "/support", "/delete-account"] as const;
+export const TRANSLATED_PATHS = ["/privacy", "/terms", "/support", "/delete-account", "/reset-password", "/verify-email"] as const;
 export type TranslatedPath = (typeof TRANSLATED_PATHS)[number];
 
 export const localePath = (path: TranslatedPath, locale: Locale) => (locale === "en" ? `/en${path}` : path);

@@ -5,27 +5,15 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { CenteredCard } from "@/components/CenteredCard";
 import { LanguageLink } from "@/components/LanguageLink";
-import { postJson, RequestError } from "@/lib/api";
+import { errorMessage, postJson } from "@/lib/api";
 import { localePath, type Locale } from "@/lib/locale";
 import { deleteAccountText } from "./deleteAccountText";
 import styles from "./forms.module.css";
+import { SuccessIcon } from "./SuccessIcon";
 
 type Status = "idle" | "loading" | "done" | "error";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-/** The server's messages are Turkish, so the English page picks its text by status code. */
-function errorText(err: unknown, locale: Locale): string {
-  const t = deleteAccountText[locale];
-  if (locale === "tr") return err instanceof Error ? err.message : t.genericError;
-  const status = err instanceof RequestError ? err.status : -1;
-  if (status === 0) return "Couldn’t reach the server. Check your internet connection and try again.";
-  if (status === 400) return "This link is invalid, already used or expired.";
-  if (status === 422) return t.request.invalidEmail;
-  if (status === 429) return "Too many attempts. Please wait a little and try again.";
-  if (status >= 500) return "The server isn’t responding right now. Please try again in a few minutes.";
-  return t.genericError;
-}
 
 export function DeleteAccountFlow({ locale }: { locale: Locale }) {
   const token = useSearchParams().get("token");
@@ -62,10 +50,10 @@ function RequestDeletion({ locale }: { locale: Locale }) {
     }
     setStatus("loading");
     try {
-      await postJson("/api/v1/auth/delete-request", { email: email.trim() });
+      await postJson("/api/v1/auth/delete-request", { email: email.trim() }, locale);
       setStatus("done");
     } catch (err) {
-      setError(errorText(err, locale));
+      setError(errorMessage(err, locale));
       setStatus("error");
     }
   };
@@ -164,10 +152,10 @@ function ConfirmDeletion({ token, locale }: { token: string; locale: Locale }) {
     setError("");
     setStatus("loading");
     try {
-      await postJson("/api/v1/auth/delete-confirm", { token });
+      await postJson("/api/v1/auth/delete-confirm", { token }, locale);
       setStatus("done");
     } catch (err) {
-      setError(errorText(err, locale));
+      setError(errorMessage(err, locale));
       setStatus("error");
     }
   };
@@ -176,11 +164,7 @@ function ConfirmDeletion({ token, locale }: { token: string; locale: Locale }) {
     return (
       <CenteredCard title={t.doneTitle} subtitle={t.done} homeLabel={homeLabel}>
         <div className={styles.stack}>
-          <div className={styles.successIcon} aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </div>
+          <SuccessIcon />
           <Link href="/" className="btn btn-secondary btn-block">
             {home}
           </Link>

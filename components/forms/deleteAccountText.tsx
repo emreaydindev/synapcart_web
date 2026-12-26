@@ -15,7 +15,6 @@ const googlePlay = (label: string) => (
 const tr = {
   homeLabel: "SynapCart ana sayfa",
   home: "Ana sayfaya dön",
-  genericError: "Bir hata oluştu.",
   deletedTitle: "Neler silinir?",
   deletedItems: [
     "Hesap bilgilerin (ad, e-posta, şifre, tercihler)",
@@ -72,7 +71,6 @@ const tr = {
 const en: typeof tr = {
   homeLabel: "SynapCart home page (Turkish)",
   home: "Back to the home page",
-  genericError: "Something went wrong. Please try again.",
   deletedTitle: "What is deleted?",
   deletedItems: [
     "Your account details (name, email, password, preferences)",
@@ -111,7 +109,7 @@ const en: typeof tr = {
     sentTitle: "Check your email",
     sent: "If there is an account with this email address, we sent it a confirmation link.",
     sentNote:
-      "The link is valid for 24 hours. The email is in Turkish; the page it opens has a link to English. If nothing arrives, check your spam folder or try again in a few minutes.",
+      "The link is valid for 24 hours. If nothing arrives, check your spam folder or try again in a few minutes.",
     another: "Try another email",
   },
   confirm: {

@@ -76,10 +76,17 @@ const sections: LegalSection[] = [
                 IP adresi, istek zamanı ve hata kayıtları gibi sunucu günlükleri. Mesaj içerikleri ve şifreler günlüklere yazılmaz.
               </td>
             </tr>
+            <tr>
+              <td>Çökme raporları</td>
+              <td>
+                Uygulama çökerse: hatanın kod içindeki yeri, uygulama ve işletim sistemi sürümü, cihaz modeli ve rastgele bir
+                kurulum kimliği. Adın, e-posta adresin ve mesajların rapora eklenmez.
+              </td>
+            </tr>
           </tbody>
         </table>
         <p>
-          Reklam göstermiyoruz, reklam kimliğini okumuyoruz ve üçüncü taraf izleme ya da analiz araçları kullanmıyoruz. Konum,
+          Reklam göstermiyoruz, reklam kimliğini okumuyoruz ve seni izleyen ya da kullanımını analiz eden araçlar kullanmıyoruz. Konum,
           rehber, kamera veya mikrofon erişimi istemiyoruz.
         </p>
       </>
@@ -111,10 +118,10 @@ const sections: LegalSection[] = [
           <strong>Premium aboneliğini doğrulamak ve fiyat alarmı göndermek</strong>: sözleşmenin ifası.
         </li>
         <li>
-          <strong>Şifre sıfırlama ve hesap silme e-postaları göndermek</strong>: sözleşmenin ifası.
+          <strong>E-posta doğrulama, şifre sıfırlama ve hesap silme e-postaları göndermek</strong>: sözleşmenin ifası.
         </li>
         <li>
-          <strong>Kötüye kullanımı önlemek ve güvenliği sağlamak</strong> (istek sınırlama, hata ayıklama): meşru menfaat (KVKK
+          <strong>Kötüye kullanımı önlemek ve güvenliği sağlamak</strong> (istek sınırlama, e-posta doğrulama, çökme raporlarıyla hata düzeltme): meşru menfaat (KVKK
           m. 5/2-f, GDPR m. 6/1-f).
         </li>
         <li>
@@ -155,7 +162,7 @@ const sections: LegalSection[] = [
             </tr>
             <tr>
               <td>Resend</td>
-              <td>Şifre sıfırlama ve hesap silme e-postalarını göndermek</td>
+              <td>E-posta doğrulama, şifre sıfırlama ve hesap silme e-postalarını göndermek</td>
               <td>E-posta adresin ve e-posta içeriği</td>
             </tr>
             <tr>
@@ -172,6 +179,11 @@ const sections: LegalSection[] = [
               <td>Google (Firebase Cloud Messaging)</td>
               <td>Fiyat alarmı bildirimleri (iPhone’da Apple Push Notification service üzerinden)</td>
               <td>Cihaz belirteci ve bildirim içeriği</td>
+            </tr>
+            <tr>
+              <td>Google (Firebase Crashlytics)</td>
+              <td>Uygulama çökmelerini bulup düzeltmek</td>
+              <td>Çökme raporu, cihaz modeli, uygulama ve sistem sürümü, rastgele kurulum kimliği</td>
             </tr>
           </tbody>
         </table>
@@ -202,6 +214,8 @@ const sections: LegalSection[] = [
         <li>Sohbetler: sohbeti ya da hesabını silene kadar. Uygulamadaki çekmeceden tek tek sohbet silebilirsin.</li>
         <li>Yapay zekâ izni kaydı: iznini geri çekene veya hesabını silene kadar.</li>
         <li>Bildirdiğin cevaplar: hesabını silene kadar; sohbeti silmen bildirimi silmez.</li>
+        <li>E-posta doğrulama bağlantıları 48 saat geçerlidir.</li>
+        <li>Çökme raporları: Firebase’de 90 gün.</li>
         <li>Şifre sıfırlama bağlantıları 1 saat, hesap silme bağlantıları 24 saat geçerlidir ve tek kullanımlıktır.</li>
         <li>Abonelik kayıtları: abonelik süresince ve yasal saklama yükümlülükleri boyunca.</li>
         <li>Sunucu günlükleri: barındırma sağlayıcısının kısa süreli saklama süresi boyunca.</li>
@@ -214,7 +228,7 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          Uygulamada <strong>Profil › Hesabı sil</strong> adımını izleyebilir ya da <Link href="/delete-account">hesap silme
+          Uygulamada <strong>Profil › Hesabımı sil</strong> adımını izleyebilir ya da <Link href="/delete-account">hesap silme
           sayfasından</Link> e-posta onayıyla silme talebi oluşturabilirsin. Onayladığın anda hesabın, sohbetlerin, mesajların,
           favorilerin ve bildirimlerin veritabanımızdan kalıcı olarak silinir ve tüm oturumların kapanır.
         </p>
@@ -230,8 +244,8 @@ const sections: LegalSection[] = [
     title: "Güvenlik",
     body: (
       <p>
-        Uygulama ile sunucu arasındaki tüm trafik HTTPS ile şifrelenir. Şifreler PBKDF2 ile hash’lenir; sıfırlama ve silme
-        bağlantıları veritabanında yalnızca hash olarak tutulur. Oturum belirtecin cihazında saklanır ve yedeklere dahil edilmez.
+        Uygulama ile sunucu arasındaki tüm trafik HTTPS ile şifrelenir. Şifreler PBKDF2 ile hash’lenir; doğrulama, sıfırlama
+        ve silme bağlantıları veritabanında yalnızca hash olarak tutulur. Oturum belirtecin cihazında (iPhone’da Anahtar Zinciri’nde) saklanır ve yedeklere dahil edilmez.
         Şifreni değiştirdiğinde ya da sıfırladığında diğer tüm oturumların kapanır. Hiçbir sistem tamamen güvenli değildir; bir
         güvenlik ihlali olursa yasaların öngördüğü şekilde seni ve ilgili kurumları bilgilendiririz.
       </p>

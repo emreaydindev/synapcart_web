@@ -11,9 +11,11 @@ type Props = {
   placeholder?: string;
   invalid?: boolean;
   describedBy?: string;
+  showLabel: string;
+  hideLabel: string;
 };
 
-export function PasswordInput({ id, label, value, onChange, autoComplete = "new-password", placeholder, invalid, describedBy }: Props) {
+export function PasswordInput({ id, label, value, onChange, autoComplete = "new-password", placeholder, invalid, describedBy, showLabel, hideLabel }: Props) {
   const [visible, setVisible] = useState(false);
   return (
     <div className="field">
@@ -35,7 +37,7 @@ export function PasswordInput({ id, label, value, onChange, autoComplete = "new-
           type="button"
           className="input-action"
           onClick={() => setVisible((v) => !v)}
-          aria-label={visible ? "Şifreyi gizle" : "Şifreyi göster"}
+          aria-label={visible ? hideLabel : showLabel}
           aria-pressed={visible}
           aria-controls={id}
         >
