@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Locale } from "@/lib/locale";
-import { nav, navEn } from "@/lib/site";
+import { nav, navEn, site } from "@/lib/site";
 import { Logo } from "./Logo";
 import styles from "./SiteHeader.module.css";
 
@@ -19,9 +19,11 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             </Link>
           ))}
         </nav>
-        <Link href="/#indir" className={`btn btn-primary ${styles.cta}`}>
-          {en ? "Get the app" : "Uygulamayı indir"}
-        </Link>
+        {(site.appStoreLive || site.playStoreLive) && (
+          <Link href="/#indir" className={`btn btn-primary ${styles.cta}`}>
+            {en ? "Get the app" : "Uygulamayı indir"}
+          </Link>
+        )}
       </div>
     </header>
   );

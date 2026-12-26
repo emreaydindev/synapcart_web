@@ -17,6 +17,7 @@ SynapCart'ın web sitesi: tanıtım sayfası, yasal sayfalar (gizlilik, kullanı
 | `/support` | Destek ve iletişim |
 | `/delete-account` | Hesap silme (uygulama adımları ve e-posta onaylı web talebi) |
 | `/reset-password?token=…` | Şifre sıfırlama (backend'in gönderdiği e-postadaki bağlantı) |
+| `/verify-email?token=…` | E-posta doğrulama (kayıt e-postasındaki bağlantı) |
 | `/.well-known/assetlinks.json` | Android App Links doğrulaması |
 | `/.well-known/apple-app-site-association` | iOS Universal Links (şifre sıfırlama bağlantıları uygulamada açılır) |
 
