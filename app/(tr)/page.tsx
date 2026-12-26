@@ -47,7 +47,7 @@ const comparison: { label: string; free: string | boolean; premium: string | boo
   { label: "Günlük mesaj", free: String(plans.free.messages), premium: String(plans.premium.messages) },
   { label: "Arama başına ürün", free: String(plans.free.products), premium: String(plans.premium.products) },
   { label: "Derin analiz", free: false, premium: true },
-  { label: "Fiyat alarmları", free: false, premium: true },
+  { label: "Fiyat alarmları", free: false, premium: String(plans.premium.alerts) },
   { label: "Ürün karşılaştırma", free: false, premium: true },
   { label: "Sohbet geçmişi", free: plans.free.history, premium: plans.premium.history },
 ];
@@ -76,7 +76,7 @@ const faqs = [
   },
   {
     q: "Hesabımı nasıl silerim?",
-    a: "Uygulamada Profil › Hesabı sil adımlarını izleyebilir ya da web üzerinden silme talebi oluşturabilirsin. Hesabın, sohbetlerin ve favorilerin kalıcı olarak silinir.",
+    a: "Uygulamada Profil › Hesabımı sil adımlarını izleyebilir ya da web üzerinden silme talebi oluşturabilirsin. Hesabın, sohbetlerin ve favorilerin kalıcı olarak silinir.",
     link: { href: "/delete-account", label: "Hesap silme" },
   },
 ];
@@ -241,7 +241,7 @@ export default function Home() {
             <ul className={styles.planList}>
               <li>Günde {plans.premium.messages} mesaj</li>
               <li>Arama başına {plans.premium.products} ürün ve derin analiz</li>
-              <li>Fiyat alarmları</li>
+              <li>{plans.premium.alerts} fiyat alarmı</li>
               <li>{plans.premium.compare} ürüne kadar yapay zekâ karşılaştırması</li>
               <li>{plans.premium.history} sohbet geçmişi</li>
             </ul>
@@ -305,7 +305,7 @@ export default function Home() {
         <div className={`card ${styles.cta}`}>
           <LogoMark size={64} />
           <h2 className={styles.h2}>Bir sonraki alışverişini SynapCart’a sor</h2>
-          <p className="muted">iPhone ve Android için ücretsiz indir, saniyeler içinde başla.</p>
+          <p className="muted">iPhone ve Android için ücretsiz; saniyeler içinde başla.</p>
           <StoreBadges />
         </div>
       </section>

@@ -81,10 +81,17 @@ const sections: LegalSection[] = [
                 logs.
               </td>
             </tr>
+            <tr>
+              <td>Crash reports</td>
+              <td>
+                If the app crashes: where in the code it happened, the app and system version, the device model and a random
+                installation ID. Your name, email address and messages are not added to the report.
+              </td>
+            </tr>
           </tbody>
         </table>
         <p>
-          We show no ads, don’t read your advertising ID and use no third-party tracking or analytics tools. We don’t ask for
+          We show no ads, don’t read your advertising ID and use no tools that track you or analyze how you use the app. We don’t ask for
           access to your location, contacts, camera or microphone.
         </p>
       </>
@@ -116,10 +123,10 @@ const sections: LegalSection[] = [
           <strong>To verify your Premium subscription and send price alerts</strong>: performing the contract.
         </li>
         <li>
-          <strong>To send password reset and account deletion emails</strong>: performing the contract.
+          <strong>To send email verification, password reset and account deletion emails</strong>: performing the contract.
         </li>
         <li>
-          <strong>To prevent abuse and keep the Service secure</strong> (rate limiting, debugging): legitimate interest (KVKK Art.
+          <strong>To prevent abuse and keep the Service secure</strong> (rate limiting, email verification, fixing errors with crash reports): legitimate interest (KVKK Art.
           5/2-f, GDPR Art. 6(1)(f)).
         </li>
         <li>
@@ -160,7 +167,7 @@ const sections: LegalSection[] = [
             </tr>
             <tr>
               <td>Resend</td>
-              <td>Sending password reset and account deletion emails</td>
+              <td>Sending email verification, password reset and account deletion emails</td>
               <td>Your email address and the content of the email</td>
             </tr>
             <tr>
@@ -177,6 +184,11 @@ const sections: LegalSection[] = [
               <td>Google (Firebase Cloud Messaging)</td>
               <td>Price alert notifications (on iPhone, through the Apple Push Notification service)</td>
               <td>Device token and the content of the notification</td>
+            </tr>
+            <tr>
+              <td>Google (Firebase Crashlytics)</td>
+              <td>Finding and fixing app crashes</td>
+              <td>Crash report, device model, app and system version, random installation ID</td>
             </tr>
           </tbody>
         </table>
@@ -207,6 +219,8 @@ const sections: LegalSection[] = [
         <li>Chats: until you delete the chat or your account. You can delete single chats from the menu in the app.</li>
         <li>The record of your AI permission: until you withdraw it or delete your account.</li>
         <li>Answers you report: until you delete your account. Deleting the chat doesn’t delete the report.</li>
+        <li>Email verification links are valid for 48 hours.</li>
+        <li>Crash reports: 90 days in Firebase.</li>
         <li>Password reset links are valid for 1 hour and account deletion links for 24 hours. Each works only once.</li>
         <li>Subscription records: for the length of the subscription and any legal retention period.</li>
         <li>Server logs: for the hosting provider’s short retention period.</li>
@@ -235,8 +249,8 @@ const sections: LegalSection[] = [
     title: "Security",
     body: (
       <p>
-        All traffic between the app and the server is encrypted with HTTPS. Passwords are hashed with PBKDF2, and reset and
-        deletion links are stored only as hashes. Your session token is kept on your device and left out of backups. When you
+        All traffic between the app and the server is encrypted with HTTPS. Passwords are hashed with PBKDF2, and verification,
+        reset and deletion links are stored only as hashes. Your session token is kept on your device (in the Keychain on iPhone) and left out of backups. When you
         change or reset your password, all your other sessions are signed out. No system is completely secure; if a security breach
         happens, we will inform you and the relevant authorities as the law requires.
       </p>

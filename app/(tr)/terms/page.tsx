@@ -91,7 +91,7 @@ const sections: LegalSection[] = [
       <>
         <p>
           Ücretsiz plan günde {plans.free.messages} mesaj ve arama başına {plans.free.products} ürün içerir. Premium daha yüksek
-          limitler ({plans.premium.messages} mesaj/gün, arama başına {plans.premium.products} ürün), derin analiz, fiyat alarmları,
+          limitler ({plans.premium.messages} mesaj/gün, arama başına {plans.premium.products} ürün), derin analiz, {plans.premium.alerts} fiyat alarmı,
           ürün karşılaştırma ve sınırsız sohbet geçmişi sunar. Limitler ve özellikler Hizmetin sürdürülebilirliği için
           değiştirilebilir; Premium aboneler aleyhine önemli değişiklikleri önceden duyururuz.
         </p>

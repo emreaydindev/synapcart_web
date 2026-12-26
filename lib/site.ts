@@ -14,6 +14,9 @@ export const site = {
   // OWNER: replace with the App Store URL (apps.apple.com/app/id<Apple ID>) once the app record exists.
   appStoreUrl: "https://apps.apple.com/app/synapcart/id0000000000",
   appStoreId: "0000000000",
+  // OWNER: set to true the day each app is public; until then the site says "coming soon".
+  appStoreLive: false as boolean,
+  playStoreLive: false as boolean,
   appleSubscriptionsUrl: "https://apps.apple.com/account/subscriptions",
   playSubscriptionsUrl: "https://play.google.com/store/account/subscriptions",
   appScheme: "synapcart://login",
@@ -42,5 +45,5 @@ export const navEn = [
 // Change all three together. Daily message quotas reset at 00:00 UTC.
 export const plans = {
   free: { messages: 5, products: 3, history: "Son 10 sohbet" },
-  premium: { messages: 100, products: 8, history: "Sınırsız", compare: 4 },
+  premium: { messages: 100, products: 8, history: "Sınırsız", compare: 4, alerts: 10 },
 } as const;
