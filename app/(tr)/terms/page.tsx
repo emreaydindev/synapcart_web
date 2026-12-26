@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage, type LegalSection } from "@/components/LegalPage";
+import { alternatesFor } from "@/lib/locale";
 import { plans, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Kullanım Koşulları",
   description: "SynapCart uygulamasının ve Premium aboneliğinin kullanım koşulları.",
-  alternates: { canonical: "/terms" },
+  alternates: alternatesFor("/terms", "tr"),
 };
 
 const mail = <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>;
@@ -205,6 +206,7 @@ const sections: LegalSection[] = [
 export default function TermsPage() {
   return (
     <LegalPage
+      path="/terms"
       title="Kullanım Koşulları"
       updated={site.legalUpdated}
       intro={<p>SynapCart’ı kullanmadan önce lütfen bu koşulları oku. Premium aboneliği ve iadeler hakkındaki bölümler özellikle önemlidir.</p>}

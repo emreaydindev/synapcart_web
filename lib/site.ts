@@ -7,6 +7,8 @@ export const site = {
   name: "SynapCart",
   description:
     "SynapCart, ne aradığını sohbetle anlatabildiğin yapay zekâ destekli alışveriş asistanı. Ürünleri bulur, mağazalar arasında fiyatları karşılaştırır ve senin için en iyisini önerir.",
+  descriptionEn:
+    "SynapCart is an AI shopping assistant you can talk to. It finds products, compares prices across stores and recommends the best one for you.",
   packageName: "com.neilb.synapcart",
   playUrl: "https://play.google.com/store/apps/details?id=com.neilb.synapcart",
   // OWNER: replace with the App Store URL (apps.apple.com/app/id<Apple ID>) once the app record exists.
@@ -18,7 +20,9 @@ export const site = {
   // OWNER: replace with the real support inbox and the data controller's details.
   supportEmail: "destek@synapcart.emreaydin.dev",
   controller: "SynapCart geliştirici ekibi",
+  controllerEn: "the SynapCart development team",
   legalUpdated: "26 Aralık 2026",
+  legalUpdatedEn: "26 December 2026",
 } as const;
 
 export const nav = [
@@ -26,6 +30,12 @@ export const nav = [
   { href: "/#fiyatlandirma", label: "Fiyatlandırma" },
   { href: "/#sss", label: "SSS" },
   { href: "/support", label: "Destek" },
+] as const;
+
+export const navEn = [
+  { href: "/en/support", label: "Support" },
+  { href: "/en/privacy", label: "Privacy" },
+  { href: "/en/terms", label: "Terms" },
 ] as const;
 
 // Mirrors synapcart_backend src/services/plan.ts (and both apps' paywall copy).

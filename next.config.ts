@@ -10,6 +10,8 @@ if (!apiUrl) {
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Two root layouts (Turkish, English), so the 404 page is app/global-not-found.tsx.
+  experimental: { globalNotFound: true },
   async rewrites() {
     return [{ source: "/api/:path*", destination: `${apiUrl}/api/:path*` }];
   },

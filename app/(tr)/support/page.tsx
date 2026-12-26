@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage, type LegalSection } from "@/components/LegalPage";
+import { alternatesFor } from "@/lib/locale";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Destek",
   description: "SynapCart için yardım: şifre sıfırlama, abonelik yönetimi, hesap silme ve iletişim.",
-  alternates: { canonical: "/support" },
+  alternates: alternatesFor("/support", "tr"),
 };
 
 const mail = <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>;
@@ -99,8 +100,8 @@ const sections: LegalSection[] = [
         <p>Fiyatlar arama anında alınır ve kısa süre önbelleğe alınır. Satın almadan önce mağazadaki son fiyatı kontrol et.</p>
         <h3>Uygulama dilini değiştirmek</h3>
         <p>
-          <strong>Profil › Dil</strong> bölümünden Türkçe veya İngilizce seçebilirsin; asistanın cevapları da bu dile göre
-          değişir.
+          Asistanın cevaplarının dilini <strong>Profil › Dil</strong> bölümünden seçebilirsin. Android’de uygulamanın dili de
+          buna göre değişir; iPhone’da uygulamanın dilini iPhone Ayarları’ndaki SynapCart bölümünden değiştirebilirsin.
         </p>
       </>
     ),
@@ -110,6 +111,7 @@ const sections: LegalSection[] = [
 export default function SupportPage() {
   return (
     <LegalPage
+      path="/support"
       title="Destek"
       intro={<p>SynapCart ile ilgili yardıma mı ihtiyacın var? Aşağıda en sık sorulan konuları bulabilir ya da bize doğrudan yazabilirsin.</p>}
       sections={sections}
