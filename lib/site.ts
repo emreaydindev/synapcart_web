@@ -21,9 +21,9 @@ export const site = {
   playSubscriptionsUrl: "https://play.google.com/store/account/subscriptions",
   appScheme: "synapcart://login",
   // OWNER: replace with the real support inbox and the data controller's details.
-  supportEmail: "destek@synapcart.emreaydin.dev",
-  controller: "SynapCart geliştirici ekibi",
-  controllerEn: "the SynapCart development team",
+  supportEmail: "support@synapcart.emreaydin.dev",
+  controller: "Emre Aydın",
+  controllerEn: "Emre Aydın",
   legalUpdated: "26 Aralık 2026",
   legalUpdatedEn: "26 December 2026",
 } as const;
