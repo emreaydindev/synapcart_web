@@ -21,7 +21,7 @@ const sections: LegalSection[] = [
         <p>
           Bu politika, SynapCart mobil uygulaması ve synapcart.emreaydin.dev web sitesi (birlikte “Hizmet”) için geçerlidir. 6698 sayılı
           Kişisel Verilerin Korunması Kanunu (“KVKK”) ve Avrupa Birliği Genel Veri Koruma Tüzüğü (“GDPR”) kapsamında veri
-          sorumlusu <strong>{site.controller}</strong>’dir.
+          sorumlusu <strong>{site.controller}</strong>’dır.
         </p>
         <p>Kişisel verilerinle ilgili her türlü soru ve talep için bize {mail} adresinden ulaşabilirsin.</p>
       </>
